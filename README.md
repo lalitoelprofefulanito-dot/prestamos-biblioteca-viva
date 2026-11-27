@@ -34,7 +34,7 @@ app.js                      lógica
 config.js                   ← lo único que normalmente se edita
 datos/acervo.js             acervo público (generado desde el Excel)
 datos/estantes.js           descripción de cada entrepaño
-portadas/BV-XXXX.webp       1 725 portadas (300 px)
+portadas/BV-XXXX.webp       1 842 portadas (300 px)
 assets/lomos/               lomos oficiales de las series
 assets/vendor/qrcode.js     generador de QR (MIT, Kazuhiko Arase)
 apps-script/Prestamos.gs    servidor opcional en Google Sheets
@@ -43,7 +43,7 @@ herramientas/actualizar_acervo.py   regenera datos y portadas desde el Excel
 
 ## Publicar en GitHub Pages
 
-Son más de 1 700 archivos y la carga desde la página web de GitHub acepta solo 100 por vez. Por eso conviene usar **GitHub Desktop** o la terminal.
+Son más de 1 800 archivos y la carga desde la página web de GitHub acepta solo 100 por vez. Por eso conviene usar **GitHub Desktop** o la terminal.
 
 **Con GitHub Desktop**
 
@@ -108,9 +108,9 @@ El script reescribe `datos/acervo.js`, `datos/estantes.js` y las portadas. Despu
 
 Reglas que aplica el script:
 
-- Excluye los renglones con Situación "Baja".
+- Excluye los renglones con Situación "Baja" y los folios sin título (folios reservados, como BV-0108).
 - **No publica** Observaciones, Nivel de evidencia, Registró, Fecha de alta ni Clasificación Dewey.
-- Toma la portada colocada en la celda de la columna *Portada*. Los libros sin foto se muestran con una tapa del color de su etiqueta.
+- Toma la portada colocada en la celda de la columna *Portada*. Los libros sin foto se muestran con una tapa del color de su etiqueta. Borra las portadas de los libros que ya no se publican.
 - Guarda el Excel en Excel antes de usarlo, para que las fórmulas tengan su valor calculado.
 
 Nota: la columna "Público dirigido (grado asignado)" no se usa en la página. Se calcula a partir de la categoría y no indica la etapa lectora; para eso se usa la serie del Rincón.
