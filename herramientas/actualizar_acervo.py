@@ -37,8 +37,8 @@ def mapa_portadas(z):
     if "metadata.xml" not in " ".join(z.namelist()):
         return {}
     md = z.read("xl/metadata.xml").decode()
-    fut = [int(x) for x in re.findall(r'<xlrd:rvb i="(\d+)"/>', md)]
-    vm = [int(v) for v in re.findall(r'<rc t="\d+" v="(\d+)"/>', re.search(r"<valueMetadata[^>]*>(.*?)</valueMetadata>", md, re.S).group(1))]
+    fut = [int(x) for x in re.findall(r'<xlrd:rvb i="(\d+)"\s*/>', md)]
+    vm = [int(v) for v in re.findall(r'<rc t="\d+" v="(\d+)"\s*/>', re.search(r"<valueMetadata[^>]*>(.*?)</valueMetadata>", md, re.S).group(1))]
     rv = re.findall(r'<rv s="\d+"><v>(\d+)</v>', z.read("xl/richData/rdrichvalue.xml").decode())
     rr = re.findall(r'r:id="(rId\d+)"', z.read("xl/richData/richValueRel.xml").decode())
     tg = dict(re.findall(r'Id="(rId\d+)"[^>]*Target="\.\./media/([^"]+)"', z.read("xl/richData/_rels/richValueRel.xml.rels").decode()))
