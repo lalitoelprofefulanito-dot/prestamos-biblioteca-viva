@@ -1,8 +1,6 @@
 # Sistema de préstamos Biblioteca Viva
 
-Catálogo público y sistema de préstamos de la Biblioteca Viva de la **Escuela Primaria Molino de Rosas** (C.C.T. 09DPR1858N), Zona Escolar 115, Alcaldía Álvaro Obregón, Ciudad de México.
-
-Responsable: Profr. Eduardo Kantún Martínez, Promotor de Lectura.
+Catálogo público y sistema de préstamos de la Biblioteca Viva.
 
 Es una página estática: no necesita servidor, base de datos ni cuentas de usuario. Funciona en GitHub Pages y también abriendo `index.html` directamente en el navegador.
 
